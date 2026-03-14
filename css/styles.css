@@ -1,0 +1,413 @@
+/* Productivity Dashboard Styles */
+
+/* ── Reset & base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Theme variables ──────────────────────────────────────── */
+:root {
+  /* Light mode (default) */
+  --color-bg-start:    #6c63ff;
+  --color-bg-end:      #a855f7;
+  --color-surface:     #ffffff;
+  --color-surface-2:   #f3f4f6;
+  --color-border:      #e5e7eb;
+  --color-accent:      #6c63ff;
+  --color-accent-hover:#5a52e0;
+  --color-text:        #111827;
+  --color-text-muted:  #6b7280;
+  --color-danger:      #ef4444;
+  --color-danger-hover:#dc2626;
+  --color-done:        #9ca3af;
+  --color-link-btn:    #6c63ff;
+  --color-link-btn-text: #ffffff;
+  --radius:            14px;
+  --radius-sm:         8px;
+  --gap:               1.25rem;
+  --transition:        0.15s ease;
+  --shadow:            0 2px 12px rgba(0,0,0,0.08);
+}
+
+[data-theme="dark"] {
+  --color-bg-start:    #1a1040;
+  --color-bg-end:      #2d1b69;
+  --color-surface:     #1e1b2e;
+  --color-surface-2:   #2a2640;
+  --color-border:      #3b3660;
+  --color-accent:      #7c6fff;
+  --color-accent-hover:#9d94ff;
+  --color-text:        #e2e4f0;
+  --color-text-muted:  #8b8fa8;
+  --color-danger:      #ef4444;
+  --color-danger-hover:#f87171;
+  --color-done:        #4b5563;
+  --color-link-btn:    #4f46e5;
+  --color-link-btn-text: #e2e4f0;
+  --shadow:            0 2px 16px rgba(0,0,0,0.4);
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: linear-gradient(135deg, var(--color-bg-start) 0%, var(--color-bg-end) 100%);
+  background-attachment: fixed;
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 1.5rem;
+  transition: background 0.3s ease;
+}
+
+/* ── Theme toggle button ──────────────────────────────────── */
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 100;
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+  backdrop-filter: blur(8px);
+  transition: background var(--transition), transform var(--transition);
+  padding: 0;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.theme-toggle:hover {
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.08);
+  box-shadow: none;
+}
+
+/* ── Dashboard grid ───────────────────────────────────────── */
+.dashboard {
+  display: grid;
+  gap: var(--gap);
+  max-width: 1100px;
+  margin: 0 auto;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "greeting"
+    "timer"
+    "tasks"
+    "links";
+}
+
+/* Tablet: 2 columns — timer left, tasks right, links bottom-left */
+@media (min-width: 640px) {
+  .dashboard {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "greeting greeting"
+      "timer    tasks"
+      "links    tasks";
+  }
+}
+
+/* Desktop: keep same 2-col but wider */
+@media (min-width: 1024px) {
+  .dashboard {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "greeting greeting"
+      "timer    tasks"
+      "links    tasks";
+  }
+}
+
+/* ── Widget card ──────────────────────────────────────────── */
+.widget {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--color-border);
+}
+
+.widget--greeting { grid-area: greeting; text-align: center; }
+.widget--timer    { grid-area: timer; align-items: center; align-self: start; }
+.widget--tasks    { grid-area: tasks; align-self: start; }
+.widget--links    { grid-area: links; }
+
+.widget__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* ── Greeting widget ──────────────────────────────────────── */
+.greeting__time {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.greeting__date {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.greeting__message {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* ── Focus timer widget ───────────────────────────────────── */
+.timer__display {
+  font-size: clamp(3rem, 10vw, 4.5rem);
+  font-weight: 700;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.timer__controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ── Shared form styles ───────────────────────────────────── */
+input[type="text"],
+input[type="url"] {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  padding: 0.5rem 0.75rem;
+  width: 100%;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.18);
+}
+
+input[type="text"]::placeholder,
+input[type="url"]::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+button {
+  background: var(--color-accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+}
+
+button:hover {
+  background: var(--color-accent-hover);
+  box-shadow: 0 2px 8px rgba(108, 99, 255, 0.35);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Danger variant — delete buttons (filled red) */
+button.btn-danger {
+  background: var(--color-danger);
+  color: #fff;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+}
+
+button.btn-danger:hover {
+  background: var(--color-danger-hover);
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);
+}
+
+/* Secondary variant — edit buttons */
+button.btn-secondary {
+  background: transparent;
+  color: var(--color-text-muted);
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8rem;
+  border: 1px solid var(--color-border);
+}
+
+button.btn-secondary:hover {
+  background: var(--color-surface-2);
+  box-shadow: none;
+  color: var(--color-text);
+}
+
+/* ── Task list widget ─────────────────────────────────────── */
+.tasks__form,
+.links__form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tasks__form input,
+.links__form input {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+
+.tasks__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  overflow-y: auto;
+  max-height: 380px;
+  padding-right: 2px;
+}
+
+.tasks__list::-webkit-scrollbar {
+  width: 4px;
+}
+.tasks__list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tasks__list::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+
+.tasks__list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  transition: border-color var(--transition);
+}
+
+.tasks__list li:hover {
+  border-color: var(--color-accent);
+}
+
+.tasks__list li span {
+  flex: 1;
+  font-size: 0.9rem;
+  word-break: break-word;
+  color: var(--color-text);
+}
+
+.tasks__list li span.done {
+  text-decoration: line-through;
+  color: var(--color-done);
+}
+
+input[type="checkbox"] {
+  accent-color: var(--color-accent);
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ── Quick links widget ───────────────────────────────────── */
+.links__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  overflow-y: auto;
+  max-height: 200px;
+}
+
+.links__list li {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--color-link-btn);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.links__list li a {
+  color: var(--color-link-btn-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.4rem 0.9rem;
+  transition: opacity var(--transition);
+}
+
+.links__list li a:hover {
+  opacity: 0.85;
+  text-decoration: none;
+}
+
+.links__list li a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+  border-radius: 999px 0 0 999px;
+}
+
+/* Small × delete button on link pills */
+.links__list li button.btn-link-delete {
+  background: rgba(0,0,0,0.2);
+  color: #fff;
+  border: none;
+  border-radius: 0;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--transition);
+  box-shadow: none;
+}
+
+.links__list li button.btn-link-delete:hover {
+  background: rgba(0,0,0,0.4);
+  box-shadow: none;
+}
+
+/* ── Responsive tweaks ────────────────────────────────────── */
+@media (max-width: 400px) {
+  body { padding: 0.75rem; }
+  .widget { padding: 1rem; }
+  .timer__controls { gap: 0.35rem; }
+  button { padding: 0.4rem 0.75rem; }
+}
+
+@media (min-width: 1920px) {
+  body { padding: 2rem; }
+  .dashboard { max-width: 1400px; }
+}
